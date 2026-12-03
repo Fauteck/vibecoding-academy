@@ -250,6 +250,17 @@ body {
   border-radius: 3px;
 }
 
+/*
+ * Auf dunklen und markenblauen Flächen verschwindet der blaue Ring:
+ * #5B8BD6 auf dem Footer-Grund (--secondary-color) 2,01:1, auf dem
+ * Hero-Verlauf praktisch 1:1. Dort trägt der Ring Weiß — 6,91:1 auf
+ * --secondary-color, 4,14:1 auf der hellsten Stelle des Standard-Verlaufs.
+ */
+.footer :focus-visible,
+.hero-section :focus-visible {
+  outline-color: var(--bg-white);
+}
+
 /* ── Skip Link ───────────────────────────────────── */
 
 /*
