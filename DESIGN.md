@@ -255,9 +255,9 @@ accessibility:
     - id: "a11y-003"
       resolved: "2026-12-03"
       description: "White text on the light landing-page hero gradient (2.17:1). Gradient moved to the text tier of the same hue run (--gradient-hero-landing); lightest pixel under text now 4.56:1."
-  open-issues:
     - id: "a11y-004"
-      description: "text-muted directly on the photo ground (content-bg under a 45 % veil): 3.0–4.3:1 at the darkest streaks. Needs a design decision."
+      resolved: "2026-12-03"
+      description: "text-muted directly on the photo ground (content-bg under a 45 % veil) fell to 2.97–3.32:1 at the darkest streaks. Those spots (landing-page eyebrows, note under the closing CTA, tagline on Über mich) now use text-primary: ≥ 6.30:1 at the darkest pixel."
 ---
 
 # Vibecoding Academy — Design System
@@ -435,15 +435,15 @@ text tier (`--gradient-hero-landing`). A scrim needed about 70 % navy to pass an
 in the middle; dark text would have flipped the hero's typography. Measured on rendered pixels at
 320, 390, 768, 1024 and 1440 px: lead text ≥ 4.56:1, `h1` ≥ 5.06:1, "Ablauf ansehen" ≥ 4.56:1.
 
-#### Open issues
-
-**a11y-004 — `text-muted` directly on the photo ground**
-Where muted text sits on the page background image (`content-bg` under a 45 % veil) rather than on a
-card, the darkest streaks under the text fall to `#a6c2db`: section eyebrows on the landing page
-(4.2:1 on phones), the note under the closing CTA box (3.4–4.35:1), the role descriptions on phones
-(4.0:1) and the tagline on *Über mich* (3.7–3.9:1). A stronger veil would need about 85 % to pass and
-would wipe out the image; `#4A5467` would still miss at the darkest pixel. Options: a light surface
-behind those texts, or `--text-primary` there. Needs a design decision, not a token swap.
+**a11y-004 — `text-muted` directly on the photo ground** (resolved 2026-12-03)
+Where muted text sits directly on the page background image (`content-bg` under a 45 % veil), not on a
+card, the darkest streaks under the text reach `#a6c2db`; `--text-muted` fell to 2.97–3.32:1 there.
+A stronger veil would have needed about 85 % and wiped out the image. Decision (Niklas): those spots
+take `--text-primary` — section eyebrows on the landing page, the note under the closing CTA box and
+the tagline on *Über mich*. Measured at 1440 and 390 px against the rendered viewport: darkest pixel
+≥ 6.30:1. The role descriptions in the landing-page accordion stay `--text-muted`: they sit on the
+accordion card, not on the photo (≥ 4.70:1 at 1440 px, ≥ 5.38:1 at 390 and 768 px); the earlier
+4.0:1 was an artefact of a full-page screenshot.
 
 ---
 
@@ -814,6 +814,7 @@ These are names for documentation only — there are no `--bp-*` custom properti
 - **Do** Schrift in Markenblau und gefüllte Flächen unter weißer Schrift mit `--primary-strong` bauen; `--primary-color` nur für Linie, Rahmen, Icon, Fokusring, Verlauf.
 - **Do** Signalfarben als Text nur über `--success-strong`, `--danger-strong`, `--warning-strong`, `--info-strong`.
 - **Don't** `--text-muted` seitenweise überschreiben — der Token ist auf 4,93:1 abgestimmt.
+- **Don't** `--text-muted` direkt auf den Foto-Grund (`content-bg`) setzen — dort fällt er auf unter 3,5:1; Text ohne Karte darunter nimmt `--text-primary` (a11y-004).
 - **Don't** weiße Schrift auf einen Verlauf legen, der mit `--primary-color` oder heller beginnt; Kopfzonen-Verläufe starten bei `--primary-strong` (Startseite: `--gradient-hero-landing`).
 - **Don't** Text über `opacity` dämpfen (vergangene Einträge, Trenner, Tags) — `opacity` drückt den Kontrast unter 4,5:1; gedämpft wird mit `--text-muted`.
 - **Don't** Hex-Werte in Seiten-CSS schreiben, wenn ein Token existiert; fehlt einer, zuerst in `css/tokens.css` anlegen.
