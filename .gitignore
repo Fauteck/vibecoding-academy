@@ -6,3 +6,6 @@
 
 # Claude Code lokale Einstellungen
 .claude/settings.local.json
+
+# Lokale Design-Vorschau (scripts/design_vorschau.py) — nie ausliefern
+/_vorschau/
