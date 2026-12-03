@@ -42,7 +42,7 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted, #7A8599);
+  color: var(--text-muted, #5E697D);
 }
 
 .site-nav-brand:hover .site-nav-brand-name,
@@ -63,7 +63,7 @@
 
 .site-nav-link {
   text-decoration: none;
-  color: var(--text-muted, #7A8599);
+  color: var(--text-muted, #5E697D);
   font-size: 0.9rem;
   font-weight: 500;
   transition: color var(--transition-fast, 0.2s ease);

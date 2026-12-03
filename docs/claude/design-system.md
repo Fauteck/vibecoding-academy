@@ -45,7 +45,8 @@ Before `</body>`:
     --bg-page:         #EEF2F7;   /* Page background */
     --bg-card:         rgba(255, 255, 255, 0.78); /* Card background */
     --text-primary:    #2D3748;   /* Primary text */
-    --text-muted:      #7A8599;   /* Muted text */
+    --text-muted:      #5E697D;   /* Muted text */
+    --primary-strong:  #3466B8;   /* Brand blue as text / under white text */
     --border-color:    #D4DCE8;   /* Border color */
     --border-radius-card: 10px;
 }

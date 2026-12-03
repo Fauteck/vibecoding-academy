@@ -80,7 +80,7 @@
   --bg-card:            rgba(255, 255, 255, 0.78);
   --bg-card-solid:      #FFFFFF;
   --text-primary:       #2D3748;
-  --text-muted:         #7A8599;
+  --text-muted:         #5E697D;   /* bis 2026-12-03 #7A8599: 3,31:1 auf --bg-page, jetzt 4,93:1 */
   --border-color:       #D4DCE8;
 
   /*
