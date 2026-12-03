@@ -189,7 +189,7 @@
   --fg1:        var(--text-primary);
   --fg2:        var(--text-muted);
   --fg-brand:   var(--secondary-color);
-  --fg-accent:  var(--primary-color);
+  --fg-accent:  var(--primary-strong);
   --bg1:        var(--bg-page);
   --bg2:        var(--bg-card);
 
@@ -394,7 +394,7 @@ button:active,
 
 .section-header.numbered .section-eyebrow::before {
   content: counter(section-num, decimal-leading-zero) "  —  ";
-  color: var(--primary-color);
+  color: var(--primary-strong);
   font-weight: var(--font-weight-bold);
 }
 

@@ -47,7 +47,7 @@
 
 .site-nav-brand:hover .site-nav-brand-name,
 .site-nav-brand:hover .site-nav-brand-subtitle {
-  color: var(--primary-color, #5B8BD6);
+  color: var(--primary-strong, #3466B8);
 }
 
 /* ── Navigation Links (right, desktop) ───────────── */
@@ -71,7 +71,7 @@
 
 .site-nav-link:hover,
 .site-nav-link.active {
-  color: var(--primary-color, #5B8BD6);
+  color: var(--primary-strong, #3466B8);
 }
 
 /* ── Hamburger Button (mobile) ───────────────────── */
