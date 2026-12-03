@@ -93,6 +93,17 @@
    */
   --primary-strong:     #3466B8;
 
+  /*
+   * Dieselbe Logik für die Signalfarben: Sie bleiben Flächen-, Rahmen- und
+   * Icon-Farben; als Schrift lagen sie zwischen 2,08:1 (success auf Weiß) und
+   * 3,43:1 (danger auf Weiß). Die Textstufen erreichen ≥ 4,5:1 auf --bg-page,
+   * auf Weiß und auf der 15-%-Tönung der eigenen Farbe (Blog-Plaketten).
+   */
+  --success-strong:     #24785F;
+  --danger-strong:      #B54848;
+  --warning-strong:     #8A6220;
+  --info-strong:        #2A6F8A;
+
   /* ── Typography Weights & Tracking ───────────────── */
   --font-weight-regular:  400;
   --font-weight-medium:   500;
