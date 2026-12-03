@@ -192,6 +192,9 @@ tokens:
     hero:
       value: "linear-gradient(135deg, rgba(61, 90, 140, 0.22), rgba(91, 139, 214, 0.15))"
       usage: "hero section overlay — applied over the background image"
+    hero-landing:
+      value: "linear-gradient(135deg, {colors.primary-strong} 0%, #1F6E9C 45%, #2A77A6 100%)"
+      usage: "landing-page hero (index.html), token --gradient-hero-landing; white text ≥ 4.56:1 at the lightest pixel under the text (a11y-003)"
   breakpoints:
     mobile-sm:
       value: "600px"
@@ -230,6 +233,14 @@ accessibility:
       ratio: "5.62:1"
       status: "AA"
       note: "Filled CTA buttons and badges"
+    - pair: "white (#FFFFFF) on landing hero gradient (lightest pixel under text)"
+      ratio: "4.56:1 (lead text, 95 % white, 320 px); h1 ≥ 5.06:1"
+      status: "AA"
+      note: "Measured on rendered pixels at 320–1440 px"
+    - pair: "white 80 % on secondary (#3D5A8C)"
+      ratio: "5.11:1"
+      status: "AA"
+      note: "Footer base text and separators (was 70 % = 4.36:1)"
     - pair: "primary (#5B8BD6) on bg-page (#EEF2F7)"
       ratio: "3.06:1"
       status: "graphics / large text only"
@@ -241,6 +252,12 @@ accessibility:
     - id: "a11y-002"
       resolved: "2026-12-03"
       description: "text-muted at 3.31:1 carried nav links and labels. Darkened to #5E697D (4.93:1); the page-level override #6E7B91 in index.html and 404.html was removed."
+    - id: "a11y-003"
+      resolved: "2026-12-03"
+      description: "White text on the light landing-page hero gradient (2.17:1). Gradient moved to the text tier of the same hue run (--gradient-hero-landing); lightest pixel under text now 4.56:1."
+  open-issues:
+    - id: "a11y-004"
+      description: "text-muted directly on the photo ground (content-bg under a 45 % veil): 3.0–4.3:1 at the darkest streaks. Needs a design decision."
 ---
 
 # Vibecoding Academy — Design System
@@ -286,7 +303,7 @@ Es gibt **keinen Dunkelmodus** (`prefers-color-scheme` kommt in `css/` und den S
 
 The design system rests on three principles:
 
-1. **Static simplicity** — No build pipeline, no CSS preprocessor. Every token is a CSS custom property in `css/tokens.css`. A single file change propagates globally. One exception: the workshop deck (`wiki/workshop-deck/colors_and_type.css`) carries its own copy of the palette and does not load `css/tokens.css`; changes to `tokens.css` do not reach it.
+1. **Static simplicity** — No build pipeline, no CSS preprocessor. Every token is a CSS custom property in `css/tokens.css`. A single file change propagates globally — including the workshop deck: since 2026-12-03 `wiki/workshop-deck/colors_and_type.css` imports `tokens.css` into a cascade layer and resets its page-level base rules (reset, headline layer) to browser defaults, so the deck takes the values without its layout changing. Its editorial palette (`--ink`, `--paper`, terminal colours) stays deck-local; `--accent`/`--accent-2` point to `--primary-color`/`--info-color`.
 2. **Self-hosted variable font** — IBM Plex Sans is loaded as a WOFF2 variable font from `/vendor/ibm-plex-sans/`. The Segoe UI system stack is kept as a fallback. The variable font covers weights 100–700 with a single file, so no extra requests for bold or italic. IBM Plex Sans has no black cut; 700 is the ceiling (axis read from the shipped `.woff2` with fontTools, 2026-08).
 3. **No backdrop-filter** — the site carried 43 `backdrop-filter: blur()` declarations across eleven files until 2026-08-31. Removed after measuring what they were worth: on the hero badges the effect was named for, switching it off moved no pixel by more than **2 of 255**, and 0 % of pixels by more than 2. Only the three legal pages, where a `.card` lies over the decorative wave ground, showed any difference at all — mean 1.2–1.9 of 255. A compositing layer per card is a real cost; that was not a real effect. Cards keep their slightly translucent background, so the ground still shows through, just unblurred.
 
@@ -348,6 +365,12 @@ Die Werte stehen nur in `css/tokens.css`; die Tabelle nennt sie zur Begründung.
 |---|---|---|
 | `--gradient-nav` | `linear-gradient(135deg, #5B8BD6, #3D5A8C)` | Navbar active indicators |
 | `--gradient-hero` | `linear-gradient(135deg, rgba(61,90,140,.22), rgba(91,139,214,.15))` | Hero section overlay |
+| `--gradient-hero-landing` | `linear-gradient(135deg, var(--primary-strong), #1F6E9C 45%, #2A77A6)` | Landing-page hero (`index.html`). Same blue → petrol run as before, in the text tier |
+
+Under white text every hero starts at `--primary-strong`, never at `--primary-color`: the shared
+`css/hero.css` gradient runs `--primary-strong` → `--secondary-color` (white ≥ 5.1:1 on Wiki and
+Projekte; with `--primary-color` it was 4.37:1 on phones). Same for the page headers of the blog and
+the weekend planner.
 
 Both gradients run at 135° (diagonal, top-left → bottom-right), matching the implied direction of the hero background image.
 
@@ -386,6 +409,9 @@ on the hero gradient). `.footer :focus-visible` and `.hero-section :focus-visibl
 | `primary` on white | 3.44:1 | graphics / large text only |
 | `primary` on `bg-page` | 3.06:1 | graphics / large text only |
 | `primary` (focus ring) on `secondary` | 2.01:1 | ✗ — therefore white ring in `.footer` and `.hero-section` |
+| white on landing hero (lightest pixel under text) | 4.56:1 | **AA** ✓ |
+| white 80 % (footer text) on `secondary` | 5.11:1 | **AA** ✓ |
+| `primary-strong` as default link colour (Bootstrap `--bs-link-color`) on white | 5.62:1 | **AA** ✓ |
 
 Ratios are computed, not estimated: the design preview (see *Agent Prompt Guide → Sichtprüfung*)
 recalculates them at runtime from the real tokens.
@@ -401,12 +427,23 @@ White text on `--primary-color` yielded 3.44:1. Every fill under white text now 
 of touch-target size. Darkened to `#5E697D` (4.93:1). The page-level override `#6E7B91` (3.81:1) in
 `index.html` and `404.html` was removed.
 
+**a11y-003 — light end of the landing-page hero gradient** (resolved 2026-12-03)
+The gradient ran `#5B8BD6` → `#6BB8D4` → `#8fbfd8`; white lead text reached 2.17:1 at the lightest
+pixel under the text. Of the three options (darken the gradient where text sits, scrim behind the text,
+dark text) the darker gradient changes the look least: same diagonal blue → petrol run, just in the
+text tier (`--gradient-hero-landing`). A scrim needed about 70 % navy to pass and read as a dark blot
+in the middle; dark text would have flipped the hero's typography. Measured on rendered pixels at
+320, 390, 768, 1024 and 1440 px: lead text ≥ 4.56:1, `h1` ≥ 5.06:1, "Ablauf ansehen" ≥ 4.56:1.
+
 #### Open issues
 
-**a11y-003 — light end of the landing-page hero gradient**
-`index.html` overrides the hero gradient to run from `#5B8BD6` via `#6BB8D4` to `#8fbfd8`. White
-lead text and the white focus ring reach only about 2.2:1 and 2.0:1 against the two lighter stops.
-Needs a design decision (darker stops or a dark scrim behind the text), not a token swap.
+**a11y-004 — `text-muted` directly on the photo ground**
+Where muted text sits on the page background image (`content-bg` under a 45 % veil) rather than on a
+card, the darkest streaks under the text fall to `#a6c2db`: section eyebrows on the landing page
+(4.2:1 on phones), the note under the closing CTA box (3.4–4.35:1), the role descriptions on phones
+(4.0:1) and the tagline on *Über mich* (3.7–3.9:1). A stronger veil would need about 85 % to pass and
+would wipe out the image; `#4A5467` would still miss at the darkest pixel. Options: a light surface
+behind those texts, or `--text-primary` there. Needs a design decision, not a token swap.
 
 ---
 
@@ -777,6 +814,8 @@ These are names for documentation only — there are no `--bp-*` custom properti
 - **Do** Schrift in Markenblau und gefüllte Flächen unter weißer Schrift mit `--primary-strong` bauen; `--primary-color` nur für Linie, Rahmen, Icon, Fokusring, Verlauf.
 - **Do** Signalfarben als Text nur über `--success-strong`, `--danger-strong`, `--warning-strong`, `--info-strong`.
 - **Don't** `--text-muted` seitenweise überschreiben — der Token ist auf 4,93:1 abgestimmt.
+- **Don't** weiße Schrift auf einen Verlauf legen, der mit `--primary-color` oder heller beginnt; Kopfzonen-Verläufe starten bei `--primary-strong` (Startseite: `--gradient-hero-landing`).
+- **Don't** Text über `opacity` dämpfen (vergangene Einträge, Trenner, Tags) — `opacity` drückt den Kontrast unter 4,5:1; gedämpft wird mit `--text-muted`.
 - **Don't** Hex-Werte in Seiten-CSS schreiben, wenn ein Token existiert; fehlt einer, zuerst in `css/tokens.css` anlegen.
 
 ### Schrift
@@ -835,7 +874,7 @@ CSS-Klasse aus `css/` oder Einspeisung durch `js/components.js`.
 
 ### Regeln in einem Satz
 
-1. **Nur Tokens aus `css/tokens.css`** — fehlt einer, zuerst dort anlegen; keine zweite Werteliste.
+1. **Nur Tokens aus `css/tokens.css`** — fehlt einer, zuerst dort anlegen; keine zweite Werteliste (auch das Workshop-Deck lädt `tokens.css`).
 2. **Markenblau ist Grafik, `--primary-strong` ist Schrift** — Text 4,5:1, Grafik 3:1, gerechnet gegen Weiß und `--bg-page`.
 3. **Eine Blau-Familie, eine Schriftfamilie:** IBM Plex Sans, Condensed für `h1`/`h2`, Mono für Code.
 4. **Schatten nur aus der Skala**, Lift nur auf CTAs und immer mit `prefers-reduced-motion`-Wächter.
