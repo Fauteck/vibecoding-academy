@@ -371,6 +371,18 @@
       color: var(--primary-color);
     }
 
+    /*
+     * Bootstraps .accordion-button:focus setzt outline: 0 und schlägt damit
+     * den globalen :focus-visible-Ring; der Ersatz-Schatten ist oben über
+     * --bs-accordion-btn-focus-box-shadow abgeschaltet. Ohne diese Regel
+     * hatte der Knopf bei Tastaturfokus gar keine Markierung. Innen
+     * liegend, weil .accordion-item den Rand abschneidet.
+     */
+    .custom-accordion .accordion-button:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
+    }
+
     .custom-accordion .accordion-body {
       padding: var(--space-4);
       background: transparent;
