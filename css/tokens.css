@@ -104,6 +104,18 @@
   --warning-strong:     #8A6220;
   --info-strong:        #2A6F8A;
 
+  /*
+   * Bootstraps Standard-Linkfarbe #0D6EFD erreicht auf den halbdurchsichtigen
+   * Karten über dem Wellengrund nur 4,18–4,42:1 (Impressum, Datenschutz, AGB,
+   * Hosting). Links ohne eigene Klasse nehmen deshalb die Textstufe der Marke.
+   * Bootstrap braucht die Farbe als RGB-Tripel: 52,102,184 = --primary-strong,
+   * 61,90,140 = --secondary-color.
+   */
+  --bs-link-color:           var(--primary-strong);
+  --bs-link-color-rgb:       52, 102, 184;
+  --bs-link-hover-color:     var(--secondary-color);
+  --bs-link-hover-color-rgb: 61, 90, 140;
+
   /* ── Typography Weights & Tracking ───────────────── */
   --font-weight-regular:  400;
   --font-weight-medium:   500;
@@ -166,6 +178,19 @@
   /* ── Gradient Presets ────────────────────────────── */
   --gradient-nav:  linear-gradient(135deg, #5B8BD6, #3D5A8C);
   --gradient-hero: linear-gradient(135deg, rgba(61, 90, 140, 0.22), rgba(91, 139, 214, 0.15));
+
+  /*
+   * Verlauf der Startseiten-Kopfzone (a11y-003). Bis 2026-12-03 lief er
+   * #5B8BD6 → #6BB8D4 → #8fbfd8: weiße Schrift erreichte an der hellsten
+   * Stelle unter dem Text nur 2,17:1. Jetzt dieselbe Farbfolge Blau → Petrol
+   * in der Textstufe: mit dem Schleier aus index.html hellste Stelle unter
+   * dem Lead-Text #2E77A8 → 4,56:1 bei 320 px, 4,75:1 bei 1440 px (Schrift
+   * 95 % Weiß), unter der Überschrift ≥ 5,06:1. Gemessen am gerenderten
+   * Pixel, nicht geschätzt.
+   */
+  --hero-landing-mid:     #1F6E9C;   /* Weiß darauf 5,57:1 */
+  --hero-landing-end:     #2A77A6;   /* Weiß darauf 4,90:1 */
+  --gradient-hero-landing: linear-gradient(135deg, var(--primary-strong) 0%, var(--hero-landing-mid) 45%, var(--hero-landing-end) 100%);
 
   /* ── Typography Scale (added from design system) ─── */
   --font-sans:         'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -254,7 +279,8 @@ body {
  * Auf dunklen und markenblauen Flächen verschwindet der blaue Ring:
  * #5B8BD6 auf dem Footer-Grund (--secondary-color) 2,01:1, auf dem
  * Hero-Verlauf praktisch 1:1. Dort trägt der Ring Weiß — 6,91:1 auf
- * --secondary-color, 4,14:1 auf der hellsten Stelle des Standard-Verlaufs.
+ * --secondary-color, über 4,5:1 auf den Hero-Verläufen (seit 2026-12-03
+ * beginnen beide mit --primary-strong).
  */
 .footer :focus-visible,
 .hero-section :focus-visible {
