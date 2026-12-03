@@ -86,7 +86,9 @@ Complete variable reference — see [DESIGN.md](../DESIGN.md) for rationale and 
 | `--bg-page` | `#EEF2F7` | Page background |
 | `--bg-card` | `rgba(255,255,255,0.78)` | Card background (semi-transparent) |
 | `--text-primary` | `#2D3748` | Primary text |
-| `--text-muted` | `#7A8599` | Muted text |
+| `--text-muted` | `#5E697D` | Muted text |
+| `--primary-strong` | `#3466B8` | Brand blue as text and as filled surface under white text |
+| `--success-strong`, `--danger-strong`, `--warning-strong`, `--info-strong` | see DESIGN.md | Text steps of the signal colors |
 | `--border-color` | `#D4DCE8` | Border color |
 | `--border-radius-card` | `10px` | Card corners |
 | `--border-radius-button` | `6px` | Button corners |

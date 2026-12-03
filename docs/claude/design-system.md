@@ -45,7 +45,8 @@ Before `</body>`:
     --bg-page:         #EEF2F7;   /* Page background */
     --bg-card:         rgba(255, 255, 255, 0.78); /* Card background */
     --text-primary:    #2D3748;   /* Primary text */
-    --text-muted:      #7A8599;   /* Muted text */
+    --text-muted:      #5E697D;   /* Muted text */
+    --primary-strong:  #3466B8;   /* Brand blue as text / under white text */
     --border-color:    #D4DCE8;   /* Border color */
     --border-radius-card: 10px;
 }
@@ -68,7 +69,7 @@ font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
 ### Navigation
 
-- **Desktop (> 968 px):** Sticky white navbar with `--shadow-sm`, brand left, links + CTA right
+- **Desktop (> 968 px):** Fixed white navbar with `--shadow-sm`, brand left, links + CTA right
 - **Mobile (≤ 968 px):** Hamburger button; tap opens full-width dropdown with `--shadow-md`
 - Body automatically gets `padding-top: 4.5rem` via `nav.css`
 
@@ -78,7 +79,7 @@ font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 |---|---|
 | `.card` | Standard card (translucent on desktop, denser on mobile) |
 | `.section-header` | Section heading with primary-color left border |
-| `.site-nav` | Sticky top navigation bar |
+| `.site-nav` | Fixed top navigation bar |
 | `.site-nav-cta` | Call-to-action button in navbar |
 | `.footer` | Footer area |
 | `.page-wrapper` | Main content wrapper with top/bottom padding |

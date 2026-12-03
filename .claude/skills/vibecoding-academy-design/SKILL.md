@@ -8,13 +8,13 @@ Read `DESIGN.md` (full design system spec), `css/tokens.css` (CSS variables and 
 
 When making **production code** changes, follow `CLAUDE.md` strictly: vanilla HTML/CSS/JS only, no build tools, no CDNs, vendored assets in `/vendor`, the canonical CSP meta-tag on every new page, and the design tokens from `css/tokens.css`.
 
-When making **throwaway prototypes / mocks** for design review, you may inline assets and skip CSP, but stay inside the brand: IBM Plex Sans only, single blue family (`#5B8BD6` primary, `#3D5A8C` secondary), Font Awesome 6.4.2 icons (no Lucide / Heroicons), no emoji in chrome.
+When making **throwaway prototypes / mocks** for design review, you may inline assets and skip CSP, but stay inside the brand: IBM Plex Sans family only (Sans for text, Sans Condensed 700 for `h1`/`h2`, Mono for code), single blue family (`#5B8BD6` primary, `#3D5A8C` secondary), Font Awesome 6.4.2 icons (no Lucide / Heroicons), no emoji in chrome.
 
 If the user invokes this skill without specific guidance, ask what they want to build, then act as an expert designer who outputs HTML artifacts _or_ production code — whichever fits.
 
 Brand quick-reference:
 
-- German-language ("du" form), single typeface (IBM Plex Sans), single blue family.
+- German-language ("du" form), one type family (IBM Plex Sans + Sans Condensed for headlines + Mono for code), single blue family.
 - Mantra: „Idee rein. Prototyp raus."
 - H1: „KI-Workshop: In 4 Stunden zum eigenen Prototyp." Claim „Erst bauen, dann wissen, was wirklich geht." eröffnet den Lead.
 - No emoji in chrome; emoji only as project-tile markers on `projekte/index.html`.
@@ -25,10 +25,11 @@ Brand quick-reference:
 Token entry points (from `css/tokens.css`):
 
 - Color: `--primary-color`, `--secondary-color`, `--success-color`, `--danger-color`, `--warning-color`, `--info-color`, `--bg-page`, `--bg-card`, `--text-primary`, `--text-muted`, `--border-color`.
+- Text steps (contrast ≥ 4.5:1): `--primary-strong` for brand blue as text and for filled surfaces under white text; `--success-strong`, `--danger-strong`, `--warning-strong`, `--info-strong` for signal colors as text. `--primary-color` itself is for lines, borders, icons, focus ring and gradients only.
 - Semantic aliases: `--fg1`, `--fg2`, `--fg-brand`, `--fg-accent`, `--bg1`, `--bg2`.
-- Typography: `--font-sans`, `--font-mono`, `--font-size-xs|sm|nav|base|md|lg|xl|display`, `--line-height-tight|base|loose`.
+- Typography: `--font-sans`, `--font-display`, `--font-mono`, `--font-size-xs|sm|nav|base|md|lg|xl|display`, `--line-height-tight|base|loose`.
 - Weights & tracking: `--font-weight-regular|medium|semibold|bold|black`, `--tracking-display|tight|label|wide`.
-- Surfaces: `--shadow-sm|md|lg`, `--shadow-focus-ring`, `--card-blur`, `--bg-card-mobile`, `--bg-white`, `--text-on-dark[-strong]`.
+- Surfaces: `--shadow-sm|md|lg|xl`, `--shadow-focus-ring`, `--shadow-cta|cta-hover|polaroid`, `--bg-card-mobile`, `--bg-white`, `--text-on-dark[-strong]`.
 - Radii: `--border-radius-card|button|pill` (canonical) or short aliases `--radius-card|button|pill`.
 - Gradients: `--gradient-nav`, `--gradient-hero`, `--gradient-cta-soft`.
 - Spacing: `--space-1` … `--space-7` (4 px grid).

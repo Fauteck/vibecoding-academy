@@ -80,8 +80,41 @@
   --bg-card:            rgba(255, 255, 255, 0.78);
   --bg-card-solid:      #FFFFFF;
   --text-primary:       #2D3748;
-  --text-muted:         #7A8599;
+  --text-muted:         #5E697D;   /* bis 2026-12-03 #7A8599: 3,31:1 auf --bg-page, jetzt 4,93:1 */
   --border-color:       #D4DCE8;
+
+  /*
+   * Textstufe der Markenfarbe. #5B8BD6 erreicht als Schrift auf Weiß nur
+   * 3,44:1 und auf --bg-page 3,06:1, weiße Schrift darauf ebenfalls 3,44:1 —
+   * zu wenig für Text (WCAG AA 4,5:1). Die Markenfarbe bleibt Grafik- und
+   * Akzentfarbe (Linien, Rahmen, Icons, Fokusring, Verläufe); Schrift in
+   * Markenblau und gefüllte Flächen mit weißer Schrift nehmen diese Stufe:
+   * 5,62:1 mit Weiß, 5,00:1 auf --bg-page. Gleicher Farbton (217 Grad).
+   */
+  --primary-strong:     #3466B8;
+
+  /*
+   * Dieselbe Logik für die Signalfarben: Sie bleiben Flächen-, Rahmen- und
+   * Icon-Farben; als Schrift lagen sie zwischen 2,08:1 (success auf Weiß) und
+   * 3,43:1 (danger auf Weiß). Die Textstufen erreichen ≥ 4,5:1 auf --bg-page,
+   * auf Weiß und auf der 15-%-Tönung der eigenen Farbe (Blog-Plaketten).
+   */
+  --success-strong:     #24785F;
+  --danger-strong:      #B54848;
+  --warning-strong:     #8A6220;
+  --info-strong:        #2A6F8A;
+
+  /*
+   * Bootstraps Standard-Linkfarbe #0D6EFD erreicht auf den halbdurchsichtigen
+   * Karten über dem Wellengrund nur 4,18–4,42:1 (Impressum, Datenschutz, AGB,
+   * Hosting). Links ohne eigene Klasse nehmen deshalb die Textstufe der Marke.
+   * Bootstrap braucht die Farbe als RGB-Tripel: 52,102,184 = --primary-strong,
+   * 61,90,140 = --secondary-color.
+   */
+  --bs-link-color:           var(--primary-strong);
+  --bs-link-color-rgb:       52, 102, 184;
+  --bs-link-hover-color:     var(--secondary-color);
+  --bs-link-hover-color-rgb: 61, 90, 140;
 
   /* ── Typography Weights & Tracking ───────────────── */
   --font-weight-regular:  400;
@@ -146,6 +179,19 @@
   --gradient-nav:  linear-gradient(135deg, #5B8BD6, #3D5A8C);
   --gradient-hero: linear-gradient(135deg, rgba(61, 90, 140, 0.22), rgba(91, 139, 214, 0.15));
 
+  /*
+   * Verlauf der Startseiten-Kopfzone (a11y-003). Bis 2026-12-03 lief er
+   * #5B8BD6 → #6BB8D4 → #8fbfd8: weiße Schrift erreichte an der hellsten
+   * Stelle unter dem Text nur 2,17:1. Jetzt dieselbe Farbfolge Blau → Petrol
+   * in der Textstufe: mit dem Schleier aus index.html hellste Stelle unter
+   * dem Lead-Text #2E77A8 → 4,56:1 bei 320 px, 4,75:1 bei 1440 px (Schrift
+   * 95 % Weiß), unter der Überschrift ≥ 5,06:1. Gemessen am gerenderten
+   * Pixel, nicht geschätzt.
+   */
+  --hero-landing-mid:     #1F6E9C;   /* Weiß darauf 5,57:1 */
+  --hero-landing-end:     #2A77A6;   /* Weiß darauf 4,90:1 */
+  --gradient-hero-landing: linear-gradient(135deg, var(--primary-strong) 0%, var(--hero-landing-mid) 45%, var(--hero-landing-end) 100%);
+
   /* ── Typography Scale (added from design system) ─── */
   --font-sans:         'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   --font-display:      'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;
@@ -179,7 +225,7 @@
   --fg1:        var(--text-primary);
   --fg2:        var(--text-muted);
   --fg-brand:   var(--secondary-color);
-  --fg-accent:  var(--primary-color);
+  --fg-accent:  var(--primary-strong);
   --bg1:        var(--bg-page);
   --bg2:        var(--bg-card);
 
@@ -227,6 +273,18 @@ body {
   outline: 2px solid var(--primary-color);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+/*
+ * Auf dunklen und markenblauen Flächen verschwindet der blaue Ring:
+ * #5B8BD6 auf dem Footer-Grund (--secondary-color) 2,01:1, auf dem
+ * Hero-Verlauf praktisch 1:1. Dort trägt der Ring Weiß — 6,91:1 auf
+ * --secondary-color, über 4,5:1 auf den Hero-Verläufen (seit 2026-12-03
+ * beginnen beide mit --primary-strong).
+ */
+.footer :focus-visible,
+.hero-section :focus-visible {
+  outline-color: var(--bg-white);
 }
 
 /* ── Skip Link ───────────────────────────────────── */
@@ -384,7 +442,7 @@ button:active,
 
 .section-header.numbered .section-eyebrow::before {
   content: counter(section-num, decimal-leading-zero) "  —  ";
-  color: var(--primary-color);
+  color: var(--primary-strong);
   font-weight: var(--font-weight-bold);
 }
 

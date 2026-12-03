@@ -168,14 +168,14 @@
     }
     .gta-intro-subtitle.show { opacity: 1; }
     .gta-intro-prompt {
-      color: #666; font-size: clamp(10px, 1.8vw, 14px); margin-top: 24px;
+      color: #ccc; font-size: clamp(10px, 1.8vw, 14px); margin-top: 24px;
       opacity: 0; transition: opacity 0.5s;
       font-family: 'JetBrains Mono', monospace;
       animation: gta-pulse 1.5s ease-in-out infinite;
     }
     .gta-intro-prompt.show { opacity: 1; }
     @keyframes gta-pulse {
-      0%, 100% { opacity: 0.4; }
+      0%, 100% { opacity: 0.6; } /* #ccc bei 0.6 auf Schwarz: 4,89:1 (vorher #666 bei 0.4–1: 1,6–3,66:1) */
       50% { opacity: 1; }
     }
     .gta-intro-flash {

@@ -45,7 +45,6 @@
 
     :root {
       --bg-card:            rgba(255, 255, 255, 0.72);
-      --text-muted:         #6E7B91;
       --border-radius-card: 12px;
     }
 
@@ -79,7 +78,7 @@
     .hero-section {
       background:
         linear-gradient(135deg, rgba(61, 90, 140, 0.22) 0%, rgba(91, 139, 214, 0.12) 100%),
-        linear-gradient(135deg, #5B8BD6 0%, #6BB8D4 45%, #8fbfd8 100%);
+        var(--gradient-hero-landing);   /* a11y-003, Werte und Messung in css/tokens.css */
       padding: var(--space-7) 1.5rem var(--space-7);
       text-align: center;
       border-radius: 0 0 var(--border-radius-card) var(--border-radius-card);
@@ -231,6 +230,15 @@
       display: block;
     }
 
+    /*
+     * a11y-004: Texte, die direkt auf dem Foto-Grund liegen, nehmen
+     * --text-primary. --text-muted ist auf --bg-page abgestimmt (4,93:1) und
+     * fällt über den dunklen Streifen von content-bg auf 3,3–4,35:1.
+     */
+    .numbered-sections .section-header.numbered .section-eyebrow {
+      color: var(--text-primary);
+    }
+
     /* Ablauf: nummerierte Liste, ab 768 px als Zeitleiste */
     .step-list {
       list-style: none;
@@ -255,7 +263,7 @@
       width: 2rem;
       height: 2rem;
       border-radius: 50%;
-      background: var(--primary-color);
+      background: var(--primary-strong);
       color: #fff;
       font-weight: 700;
       font-size: 0.875rem;
@@ -372,6 +380,18 @@
       color: var(--primary-color);
     }
 
+    /*
+     * Bootstraps .accordion-button:focus setzt outline: 0 und schlägt damit
+     * den globalen :focus-visible-Ring; der Ersatz-Schatten ist oben über
+     * --bs-accordion-btn-focus-box-shadow abgeschaltet. Ohne diese Regel
+     * hatte der Knopf bei Tastaturfokus gar keine Markierung. Innen
+     * liegend, weil .accordion-item den Rand abschneidet.
+     */
+    .custom-accordion .accordion-button:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
+    }
+
     .custom-accordion .accordion-body {
       padding: var(--space-4);
       background: transparent;
@@ -444,7 +464,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-2);
-      color: var(--primary-color);
+      color: var(--primary-strong);
       font-weight: 700;
       text-decoration: none;
     }
@@ -821,7 +841,7 @@
       <a href="./kontakt/" class="hero-cta">
         <i class="fas fa-arrow-right me-2" aria-hidden="true"></i>Jetzt unverbindlich anfragen
       </a>
-      <p class="mt-3 mb-0" style="font-size: 0.88rem; color: var(--text-muted);">
+      <p class="mt-3 mb-0" style="font-size: 0.88rem; color: var(--text-primary);">
         Keine Warteliste. Keine Newsletter-Anmeldung. Nur eine kurze Nachricht.
       </p>
     </div>

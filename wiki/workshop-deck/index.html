@@ -32,11 +32,11 @@
     --paper:      #F5F1E8;   /* warmes Editorial-Papier */
     --paper-2:    #ECE6D6;
     --rule:       #0E1422;
-    --accent:     #5B8BD6;
-    --accent-2:   #6BB8D4;
+    --accent:     var(--primary-color);
+    --accent-2:   var(--info-color);
     --term-bg:    #0A0E1A;
     --term-fg:    #C8D4EE;
-    --term-dim:   #5A6B8C;
+    --term-dim:   #7183A6;   /* bis 2026-12-03 #5A6B8C: 3,35:1 auf dem Terminal, jetzt ≥ 4,71:1 */
     --term-green: #7DD3A8;
     --term-pink:  #E89BB5;
   }
@@ -541,7 +541,7 @@
     text-transform: uppercase;
     font-weight: 700;
   }
-  .ap-cell.anti .ap-tag { color: var(--ink); opacity: 0.5; }
+  .ap-cell.anti .ap-tag { color: var(--ink); opacity: 0.65; } /* 0.5 ergab 3,37:1, 0.65 ergibt 5,22:1 */
   .ap-cell.pro  .ap-tag { color: var(--accent-2); }
   .ap-statement {
     font-size: 56px;
@@ -569,7 +569,7 @@
   <section class="slide cover" data-screen-label="01 Cover">
     <div class="body">
       <div class="top-meta">
-        <div>VIBECODING ACADEMY <span style="opacity:.5">/</span> WORKSHOP DECK</div>
+        <div>VIBECODING ACADEMY <span style="opacity:.65">/</span> WORKSHOP DECK</div>
         <div class="right"><strong>Vol. 01 · 2026</strong>Mit Niklas Fauteck</div>
       </div>
       <h1 class="display">Erst<br>bauen.<br><span class="ink-accent">Dann</span> wissen.</h1>

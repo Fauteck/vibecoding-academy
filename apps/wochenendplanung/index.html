@@ -37,7 +37,7 @@
 
     /* ── Page Header ────────────────────────────────── */
     .page-header {
-      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      background: linear-gradient(135deg, var(--primary-strong), var(--secondary-color));
       color: #fff; padding: var(--space-6) var(--space-4); text-align: center; margin-bottom: var(--space-5);
     }
     .page-header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.3rem; }
@@ -61,7 +61,7 @@
     }
 
     .btn-primary {
-      background: var(--primary-color); border-color: var(--primary-color);
+      background: var(--primary-strong); border-color: var(--primary-strong);
       font-weight: 600; padding: var(--space-2) var(--space-5);
     }
     .btn-primary:hover {
@@ -87,11 +87,12 @@
     }
     .weekend-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border-color); }
     .weekend-table tr:hover td { background: rgba(91, 139, 214, 0.06); }
-    .weekend-table tr.is-past td { opacity: 0.45; }
+    /* Vergangene Wochen: gedämpfte Schrift statt opacity 0.45 (die ergab 2,46:1) */
+    .weekend-table tr.is-past td { color: var(--text-muted); }
 
     /* ── Status Badges ──────────────────────────────── */
     .badge-vakant {
-      background: var(--success-color); color: #fff;
+      background: var(--success-strong); color: #fff;
       padding: 0.25em 0.6em; border-radius: 4px; font-size: 0.78rem; font-weight: 600;
     }
     .badge-besetzt {
@@ -106,7 +107,8 @@
       margin-bottom: 0.6rem; display: flex; justify-content: space-between;
       align-items: center; gap: var(--space-3);
     }
-    .weekend-card.is-past { opacity: 0.45; }
+    .weekend-card.is-past { background: transparent; }
+    .weekend-card.is-past .weekend-card-kw { color: var(--text-muted); }
     .weekend-card-left { flex: 1; min-width: 0; }
     .weekend-card-kw {
       font-weight: 700; font-size: 0.82rem; color: var(--secondary-color); margin-bottom: 0.15rem;
@@ -138,9 +140,9 @@
       font-size: 0.82rem; display: flex; align-items: center; gap: 0.4rem;
     }
     .stat-badge strong { font-size: 1.1rem; }
-    .stat-vakant strong { color: var(--success-color); }
+    .stat-vakant strong { color: var(--success-strong); }
     .stat-besetzt strong { color: var(--text-muted); }
-    .stat-total strong { color: var(--primary-color); }
+    .stat-total strong { color: var(--primary-strong); }
 
   </style>
 </head>

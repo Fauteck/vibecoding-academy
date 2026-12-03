@@ -42,12 +42,12 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted, #7A8599);
+  color: var(--text-muted, #5E697D);
 }
 
 .site-nav-brand:hover .site-nav-brand-name,
 .site-nav-brand:hover .site-nav-brand-subtitle {
-  color: var(--primary-color, #5B8BD6);
+  color: var(--primary-strong, #3466B8);
 }
 
 /* ── Navigation Links (right, desktop) ───────────── */
@@ -63,7 +63,7 @@
 
 .site-nav-link {
   text-decoration: none;
-  color: var(--text-muted, #7A8599);
+  color: var(--text-muted, #5E697D);
   font-size: 0.9rem;
   font-weight: 500;
   transition: color var(--transition-fast, 0.2s ease);
@@ -71,7 +71,7 @@
 
 .site-nav-link:hover,
 .site-nav-link.active {
-  color: var(--primary-color, #5B8BD6);
+  color: var(--primary-strong, #3466B8);
 }
 
 /* ── Hamburger Button (mobile) ───────────────────── */
@@ -155,7 +155,7 @@ body {
 .site-nav-cta {
   display: inline-block;
   padding: 0.45rem 1rem;
-  background: var(--primary-color, #5B8BD6);
+  background: var(--primary-strong, #3466B8);
   color: #fff !important;
   font-size: 0.85rem;
   font-weight: 600;
