@@ -83,6 +83,16 @@
   --text-muted:         #7A8599;
   --border-color:       #D4DCE8;
 
+  /*
+   * Textstufe der Markenfarbe. #5B8BD6 erreicht als Schrift auf Weiß nur
+   * 3,44:1 und auf --bg-page 3,06:1, weiße Schrift darauf ebenfalls 3,44:1 —
+   * zu wenig für Text (WCAG AA 4,5:1). Die Markenfarbe bleibt Grafik- und
+   * Akzentfarbe (Linien, Rahmen, Icons, Fokusring, Verläufe); Schrift in
+   * Markenblau und gefüllte Flächen mit weißer Schrift nehmen diese Stufe:
+   * 5,62:1 mit Weiß, 5,00:1 auf --bg-page. Gleicher Farbton (217 Grad).
+   */
+  --primary-strong:     #3466B8;
+
   /* ── Typography Weights & Tracking ───────────────── */
   --font-weight-regular:  400;
   --font-weight-medium:   500;
