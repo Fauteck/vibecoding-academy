@@ -270,6 +270,8 @@ accessibility:
 
 ---
 
+> **Kurz:** Helle, ruhige Auftritts-Seite in einer Blau-Familie: kühler bläulicher Grund, halbdurchsichtige weiße Karten, Überschriften in IBM Plex Sans Condensed, CTAs mit leichtem Hover-Lift.
+
 ## Overview
 
 **Atmosphäre.** Eine ruhige, helle Auftritts-Seite in einer einzigen Blau-Familie: kühler,
